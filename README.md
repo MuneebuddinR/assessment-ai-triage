@@ -1,81 +1,302 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/1PuxbblI)
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=23425166&assignment_repo_type=AssignmentRepo)
-# Group Project Repository 
+# Assessment AI
 
-Welcome to CS494: Agentic AI **Group Project repository**   
+A multi-agent clinical decision support prototype for emergency department triage.
 
-This repository is for your **_project submission and milestone tracking_**.
+## Team Members
 
-- You may develop your code elsewhere (e.g., in your personal GitHub repositories), but you must commit and push your code here regularly to track progress and meet the scheduled check-ins or milestones.
-- You may also develop directly in this repository, committing your work as you progress.
+- **Yusuf Ghani** (`yghan2`) — project framing, backend integration, orchestration design
+- **Muneebuddin Rizwan** (`mrizw2`) — retrieval pipeline, knowledge components, evaluation planning
+- **Zuhayr Saeed** (`zsaee2`) — frontend interface, results presentation, end-to-end workflow
 
-We have three remaining milestones related to code submission. Please make sure that your code is updated and pushed to the repository for each milestone:
-    1. Proposal
-    2. Project check-in
-    3. Final Code Submission
-> _Note_: No late submissions are allowed for the **project related** submission. 
----
-## Project Overview
+## Project Description
 
-Each team is tasked with designing and implementing a multi-agent system (MAS). Your project should demonstrate how multiple agents interact, coordinate, or solve a problem as a system.  
+Assessment AI is a course project for CS 494 Agentic AI that explores how a coordinated multi-agent system can support emergency department triage. The system accepts structured patient intake information, interprets vitals and medication context, retrieves relevant clinical guidance, and produces an ESI-style triage recommendation with rationale and citations.
 
----
+The project is designed as a **decision-support prototype**, not an autonomous medical system. Its purpose is to demonstrate agent coordination, retrieval-augmented generation (RAG), schema-validated orchestration, and a clinician-facing workflow.
 
-## Submission Guidelines
+## System Overview
 
-1. **Code Submission:**  
-   - You may submit your code at any stage of development in this repository.  
-   - Ensure that your "final working code" is complete and available here by the submission deadline.  
+The application has two main parts:
 
-2. **Documentation:**  
-   - You are expected to replace this `README.md` with a professional project README.  
-   - Your README should include:  
-     - Team members’ names  
-     - Project description  
-     - Clear instructions on how to run the code  
+- **Frontend:** React + TypeScript + Vite + Tailwind CSS + Zustand
+- **Backend:** FastAPI + LangGraph + Chroma + optional Anthropic/OpenAI/Tavily integrations
 
-3. **Instructions on Running the Code:**  
-   Your README must clearly explain:  
-   - Environment requirements (e.g., Python version, Node.js, libraries)  
-   - Installation steps (e.g., `pip install -r requirements.txt`)  
-   - How to execute the code (commands, scripts, or examples)  
-   - Example input/output (if applicable)  
+### Multi-Agent Pipeline
 
----
+- **Agent 1 — Patient Intake and Assessment**
+  - Processes the chief complaint, vitals, demographics, history, and medications
+  - Produces a structured patient profile with urgency score, red flags, and differential diagnoses
+- **Agent 2 — Clinical Knowledge Retrieval**
+  - Retrieves relevant guideline-style evidence from a local Chroma vector store
+  - Can reformulate the query when retrieval confidence is low
+  - Can optionally supplement results with Tavily web search
+- **Agent 3 — Recommendation Synthesis and Critique**
+  - Produces an ESI-style recommendation, suggested workup, rationale, and inline citations
+  - Runs critique and safety-oriented validation logic before returning the final output
+- **Agent 4 — Orchestrator / Manager**
+  - Coordinates the pipeline with LangGraph
+  - Validates intermediate outputs and handles degraded execution paths
 
-## Example README Structure (for reference)
+## Repository Structure
 
-Below is an example of how a professional README might be structured. **You are expected to write your own professional and complete README for your project.**
+```text
+.
+├── backend
+│   ├── .env.example
+│   ├── requirements.txt
+│   └── app
+│       ├── agents
+│       ├── rag
+│       ├── tools
+│       ├── config.py
+│       ├── graph.py
+│       ├── main.py
+│       └── schemas.py
+└── frontend
+    ├── package.json
+    ├── vite.config.ts
+    └── src
+        ├── api
+        ├── components
+        ├── App.tsx
+        └── store.ts
+```
 
+## Environment Requirements
 
-### Project Name
-Multi-Agent Task Coordinator
+### Backend
 
-### Team Members
-- Alice Andrews (alice123)  - project lead, agentic design
-- Bob McKinsey (bob456) - backend development, system integration
-- Charles Ken (charles789) - Testing, documentation 
+- **Python 3.10+** recommended
+- `pip`
+- Packages listed in `backend/requirements.txt`
 
-### Description
-This project implements a multi-agent task coordination system in which agents communicate to allocate tasks efficiently and resolve conflicts dynamically.
+### Frontend
 
-### Requirements
-- Python 3.10+  
-- Packages: `numpy`, `networkx`  
+- **Node.js 18+** recommended
+- `npm`
 
-### Installation
-Run the following commands:
+### Optional API Keys
+
+The project can run in a local demo configuration without paid APIs, but external services improve behavior:
+
+- **ANTHROPIC_API_KEY** — enables Claude-based reasoning for agents
+- **OPENAI_API_KEY** — enables OpenAI embeddings for Chroma retrieval
+- **TAVILY_API_KEY** — enables optional live web search supplements
+
+## Installation
+
+Clone the repository and install backend and frontend dependencies separately.
 
 ```bash
-git clone https://github.com/<team-repo>/<project>.git
-cd <project>
+git clone https://github.com/<your-team-repo>/<your-project-repo>.git
+cd <your-project-repo>
+```
+
+### 1) Backend setup
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-
-```
-### Running the project
-```
-python main.py
+cp .env.example .env
 ```
 
-### Results / Demo (optional)
-...
+On Windows PowerShell, activate the virtual environment with:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 2) Frontend setup
+
+Open a new terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+## Configuration
+
+Edit `backend/.env` before starting the backend.
+
+### Minimal local demo configuration
+
+```env
+USE_MOCK_LLM=true
+CHROMA_PATH=./data/chroma
+```
+
+### Optional full configuration
+
+```env
+ANTHROPIC_API_KEY=your_anthropic_key
+ANTHROPIC_MODEL=claude-sonnet-4-6
+OPENAI_API_KEY=your_openai_key
+TAVILY_API_KEY=your_tavily_key
+USE_MOCK_LLM=false
+CHROMA_PATH=./data/chroma
+```
+
+### Notes on fallback behavior
+
+- If **`USE_MOCK_LLM=true`**, the system uses mock reasoning outputs for Agent 1 and Agent 3.
+- If no **Anthropic** key is provided, the backend also falls back to mock LLM behavior.
+- If no **OpenAI** key is provided, the retrieval layer uses a deterministic local embedding fallback instead of OpenAI embeddings.
+- On first run, Chroma seeds the local vector store from `backend/app/rag/corpus.json`.
+
+## Running the Project
+
+### Start the backend
+
+From the `backend/` directory:
+
+```bash
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+The backend will be available at:
+
+- API base: `http://127.0.0.1:8000`
+- Health check: `http://127.0.0.1:8000/health`
+
+### Start the frontend
+
+From the `frontend/` directory in a separate terminal:
+
+```bash
+npm run dev
+```
+
+The frontend runs at:
+
+- `http://localhost:5173`
+
+The Vite dev server proxies `/api` and `/health` requests to the FastAPI backend on port `8000`.
+
+## How to Use the App
+
+1. Open the frontend in your browser.
+2. Enter a **chief complaint**.
+3. Fill in any available **vitals**, **age/sex**, **past medical history**, and **medications**.
+4. Click **Run multi-agent assessment**.
+5. Review the returned:
+   - ESI-style recommendation
+   - urgency score
+   - suggested workup
+   - rationale
+   - citations and evidence snippets
+   - critique / orchestration notes when applicable
+
+## Example API Request
+
+You can test the backend directly with `curl`:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/assess \
+  -H "Content-Type: application/json" \
+  -d '{
+    "chief_complaint": "Chest pressure radiating to the jaw for 20 minutes",
+    "vitals": {
+      "heart_rate": 112,
+      "sbp": 92,
+      "dbp": 60,
+      "spo2": 94,
+      "temp_c": 37.1,
+      "rr": 24
+    },
+    "history": "Hypertension, diabetes, smoker",
+    "medications": ["aspirin", "metformin"],
+    "demographics": {
+      "age": 63,
+      "sex": "M"
+    }
+  }'
+```
+
+## Example Output
+
+A typical response has this structure:
+
+```json
+{
+  "patient_profile": {
+    "urgency_score": 79.0,
+    "differential_diagnoses": [
+      "Acute coronary syndrome",
+      "Pulmonary embolism"
+    ],
+    "red_flags": [
+      "tachycardia",
+      "hypotension"
+    ]
+  },
+  "evidence_packet": {
+    "chunks": [
+      {
+        "source": "AHA/ACC chest pain guidance",
+        "year": 2022,
+        "specialty": "cardiology",
+        "similarity": 0.81
+      }
+    ],
+    "reformulation_attempts": 0,
+    "low_confidence": false,
+    "web_supplements": []
+  },
+  "recommendation": {
+    "esi_level": 2,
+    "disposition": "ED stretcher with monitoring per acuity",
+    "suggested_workup": [
+      "ECG",
+      "Troponin serial testing",
+      "CXR",
+      "IV access"
+    ],
+    "rationale": "The presentation may warrant urgent cardiopulmonary evaluation...",
+    "inline_citations": [
+      "[1] AHA/ACC chest pain guidance..."
+    ]
+  },
+  "orchestration_meta": {
+    "manager": "Agent4",
+    "phase": "complete"
+  }
+}
+```
+
+## Development Notes
+
+- The backend validates request and response schemas with **Pydantic**.
+- The orchestration graph is defined in `backend/app/graph.py`.
+- The main API entry point is `backend/app/main.py`.
+- Retrieval code lives in `backend/app/rag/`.
+- Tooling for vitals, severity, plausibility, citations, and drug checks lives in `backend/app/tools/`.
+- The frontend form and results display are implemented in `frontend/src/components/`.
+
+## Troubleshooting
+
+### Backend starts but frontend cannot connect
+
+Make sure:
+
+- the backend is running on port `8000`
+- the frontend is running on port `5173`
+- you started the frontend with `npm run dev`
+
+### Chroma or embedding issues
+
+If you change embedding configuration, delete the local Chroma directory and restart the backend so the collection can be rebuilt:
+
+```bash
+rm -rf backend/data/chroma
+```
+
+### API keys are missing
+
+That is okay for a local demo. Set `USE_MOCK_LLM=true` and the project will still run with mock reasoning plus local fallback embeddings.
+
+## Disclaimer
+
+This project is an academic prototype created for CS 494. It is **not** a production medical device and must not be used for real clinical decision-making.

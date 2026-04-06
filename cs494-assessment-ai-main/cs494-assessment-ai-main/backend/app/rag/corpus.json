@@ -1,0 +1,52 @@
+[
+  {
+    "id": "esi_001",
+    "text": "Emergency Severity Index (ESI) level 1 indicates immediate life-saving intervention required. Examples include intubation, severe respiratory distress with hypoxia, or active seizure.",
+    "metadata": {"source": "ESI Triage Implementation Handbook (excerpt)", "year": 2022, "specialty": "emergency_medicine", "evidence_level": "guideline"}
+  },
+  {
+    "id": "esi_002",
+    "text": "ESI level 2 patients are high risk or confused/lethargic/disoriented, or in severe pain/distress. Many require two or more resources. Vital sign extremes may support level 2.",
+    "metadata": {"source": "ESI Triage Implementation Handbook (excerpt)", "year": 2022, "specialty": "emergency_medicine", "evidence_level": "guideline"}
+  },
+  {
+    "id": "chest_001",
+    "text": "Acute chest pain concerning for ACS warrants ECG within 10 minutes and troponin testing. Consider aspirin unless contraindicated. Risk stratify with HEART score when appropriate.",
+    "metadata": {"source": "AHA/ACC Chest Pain Pathway (synthetic excerpt)", "year": 2023, "specialty": "cardiology", "evidence_level": "guideline"}
+  },
+  {
+    "id": "sepsis_001",
+    "text": "Suspected sepsis: obtain lactate, blood cultures before antibiotics if delay is minimal, and broad-spectrum antibiotics early. Fluid resuscitation for hypotension or lactate elevation per protocol.",
+    "metadata": {"source": "Sepsis Bundle Summary (synthetic excerpt)", "year": 2021, "specialty": "critical_care", "evidence_level": "bundle"}
+  },
+  {
+    "id": "stroke_001",
+    "text": "Acute stroke symptoms: activate stroke team, check glucose, obtain non-contrast CT emergently. Document last known well time for thrombolysis/thrombectomy decisions.",
+    "metadata": {"source": "Stroke Triage Quick Reference (synthetic excerpt)", "year": 2022, "specialty": "neurology", "evidence_level": "guideline"}
+  },
+  {
+    "id": "ped_001",
+    "text": "Pediatric fever: consider age-specific thresholds and appearance. Infants under 28-90 days with fever often require septic workup per institutional protocol.",
+    "metadata": {"source": "Pediatric Fever ED Overview (synthetic excerpt)", "year": 2020, "specialty": "pediatrics", "evidence_level": "guideline"}
+  },
+  {
+    "id": "resp_001",
+    "text": "SpO2 below 90 percent on room air or signs of respiratory failure should prompt escalation and supplemental oxygen, monitoring, and consideration of advanced airway.",
+    "metadata": {"source": "Respiratory Distress ED Care (synthetic excerpt)", "year": 2022, "specialty": "emergency_medicine", "evidence_level": "guideline"}
+  },
+  {
+    "id": "gi_001",
+    "text": "Upper GI bleeding risk factors include anticoagulation, hemodynamic instability, and melena. Check hemoglobin, type and screen, large-bore IV access, and consider PPI.",
+    "metadata": {"source": "GI Bleed ED Stabilization (synthetic excerpt)", "year": 2021, "specialty": "gastroenterology", "evidence_level": "consensus"}
+  },
+  {
+    "id": "cdc_resp_001",
+    "text": "Respiratory infection syndromes: use appropriate isolation when tuberculosis or airborne pathogens are suspected. Follow institutional respiratory precautions.",
+    "metadata": {"source": "CDC Respiratory Precautions (synthetic excerpt)", "year": 2023, "specialty": "infection_control", "evidence_level": "guideline"}
+  },
+  {
+    "id": "pe_001",
+    "text": "Suspected pulmonary embolism: risk stratify with Wells or similar. D-dimer in low-risk patients; CTPA or V/Q when indicated. Anticoagulation per bleeding risk.",
+    "metadata": {"source": "PE Evaluation in ED (synthetic excerpt)", "year": 2022, "specialty": "emergency_medicine", "evidence_level": "guideline"}
+  }
+]
