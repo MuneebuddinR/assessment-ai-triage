@@ -4,9 +4,9 @@ A multi-agent clinical decision support prototype for emergency department triag
 
 ## Team Members
 
-- **Yusuf Ghani** (`yghan2`) — project framing, backend integration, orchestration design
-- **Muneebuddin Rizwan** (`mrizw2`) — retrieval pipeline, knowledge components, evaluation planning
-- **Zuhayr Saeed** (`zsaee2`) — frontend interface, results presentation, end-to-end workflow
+- **Yusuf Ghani** — project framing, backend integration, orchestration design
+- **Muneebuddin Rizwan** — retrieval pipeline, knowledge components, evaluation planning
+- **Zuhayr Saeed** — frontend interface, results presentation, end-to-end workflow
 
 ## Project Description
 
@@ -88,8 +88,8 @@ The project can run in a local demo configuration without paid APIs, but externa
 Clone the repository and install backend and frontend dependencies separately.
 
 ```bash
-git clone https://github.com/<your-team-repo>/<your-project-repo>.git
-cd <your-project-repo>
+git clone https://github.com/MuneebuddinR/assessment-ai-triage.git
+cd assessment-ai-triage
 ```
 
 ### 1) Backend setup
