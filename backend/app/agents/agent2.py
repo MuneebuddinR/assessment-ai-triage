@@ -40,10 +40,9 @@ def _chunks_to_packet(
     raw: list[dict[str, Any]],
     reformulations: int,
     web: list[dict[str, Any]],
+    low_confidence: bool,
 ) -> dict[str, Any]:
     chunks: list[EvidenceChunkOut] = []
-    sims = [c.get("similarity") or 0.0 for c in raw]
-    low_confidence = (max(sims) if sims else 0.0) < 0.45
     for c in raw:
         meta = c.get("metadata") or {}
         # each chroma row -> chunk with source, year, specialty, level, similarity
@@ -74,8 +73,10 @@ def run_agent2(patient_profile: dict[str, Any], intake_summary: str) -> dict[str
     retrieved = retrieve_guidelines(q, n_results=6)
     reformulations = 0
     sims = [r.get("similarity") or 0.0 for r in retrieved]
-    # if top hits suck, query again with more keywords
-    if (max(sims) if sims else 0) < 0.45:
+    # if top hits suck, query again with more keywords. confidence is judged on the
+    # first query only: the added keywords match guidelines whatever the patient has
+    low_confidence = (max(sims) if sims else 0) < 0.45
+    if low_confidence:
         q2 = q + " Expand acronyms ACS PE STEMI sepsis stroke pediatric dosing."
         retrieved = retrieve_guidelines(q2, n_results=6)
         reformulations = 1
@@ -92,7 +93,7 @@ def run_agent2(patient_profile: dict[str, Any], intake_summary: str) -> dict[str
 
     llm = get_chat_model()
     if llm is None:
-        return _chunks_to_packet(filtered, reformulations, web)
+        return _chunks_to_packet(filtered, reformulations, web, low_confidence)
 
     system = """You are Agent 2 (Clinical Knowledge Retrieval). You receive retrieved chunks (JSON) and optional web results.
 Summarize into ranked evidence; return ONLY JSON:
@@ -117,8 +118,9 @@ Preserve the best chunks; you may lightly trim content for brevity."""
             {
                 **data,
                 "reformulation_attempts": reformulations,
+                "low_confidence": low_confidence,
             }
         )
         return packet.model_dump()
     except Exception:
-        return _chunks_to_packet(filtered, reformulations, web)
+        return _chunks_to_packet(filtered, reformulations, web, low_confidence)

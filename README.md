@@ -266,6 +266,22 @@ A typical response has this structure:
 }
 ```
 
+## Retrieval
+
+Retrieval is hybrid. A token-overlap lexical search always runs and needs no API key; its results are merged with ChromaDB vector search, keeping the best score for each guideline.
+
+## Benchmark
+
+A deterministic benchmark runs with no LLM, API keys or network: 10 retrieval cases, 5 triage cases and 5 behavior checks.
+
+`ash
+cd backend
+pip install pytest
+pytest tests
+`
+
+It checks the behavior of the pipeline on a small synthetic set. It is not a measure of clinical accuracy.
+
 ## Development Notes
 
 - The backend validates request and response schemas with **Pydantic**.

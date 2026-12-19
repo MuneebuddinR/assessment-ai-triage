@@ -26,6 +26,10 @@ def severity_override_flags(
     if any(k in cc for k in ("stemi", "code", "unresponsive", "gcs", "stroke", "anaphylaxis")):
         triggers.append("high_risk_presentation_keyword")
 
+    # stroke is often described by its signs rather than named
+    if any(k in cc for k in ("slurred speech", "facial droop", "arm weakness", "one-sided weakness")):
+        triggers.append("possible_stroke_signs")
+
     should_escalate = len(triggers) > 0
     suggested_floor_esi = 2 if should_escalate else None
     return {
